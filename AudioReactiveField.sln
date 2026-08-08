@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1F01AD70-B648-4BB2-AC26-30842634FBFE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AudioReactiveField", "src\AudioReactiveField\AudioReactiveField.csproj", "{68A90A1F-4BAB-433D-A244-AD1BA8324E90}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{E7C43F0C-7FA9-409F-BD8E-F78C40C42063}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AudioReactiveField.Tests", "tests\AudioReactiveField.Tests\AudioReactiveField.Tests.csproj", "{188B70EF-4129-4947-A894-0E37E509EB54}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{68A90A1F-4BAB-433D-A244-AD1BA8324E90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68A90A1F-4BAB-433D-A244-AD1BA8324E90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68A90A1F-4BAB-433D-A244-AD1BA8324E90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68A90A1F-4BAB-433D-A244-AD1BA8324E90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{188B70EF-4129-4947-A894-0E37E509EB54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{188B70EF-4129-4947-A894-0E37E509EB54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{188B70EF-4129-4947-A894-0E37E509EB54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{188B70EF-4129-4947-A894-0E37E509EB54}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{68A90A1F-4BAB-433D-A244-AD1BA8324E90} = {1F01AD70-B648-4BB2-AC26-30842634FBFE}
+		{188B70EF-4129-4947-A894-0E37E509EB54} = {E7C43F0C-7FA9-409F-BD8E-F78C40C42063}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn live FFT audio data into generative geometry.">
+  <title>Audio Reactive Field</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><span>AR</span>Audio Reactive Field</a>
+    <div class="signal-status" id="signalStatus"><i></i> Signal idle</div>
+    <nav><a href="#studio">Studio</a><a href="#sessions">Sessions</a><a href="#signal-chain">Signal chain</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">Creative coding / Web Audio FFT</p>
+      <h1>The shape <em>is</em><br>the sound.</h1>
+      <p>Thirty-two frequency bins become a living field. Start with the built-in signal, switch to your microphone, or drop in an audio file.</p>
+      <div class="intro-stats"><span><b>32</b> frequency bins</span><span><b>60</b> frames / second</span><span><b>0</b> external libraries</span></div>
+    </section>
+
+    <section class="studio" id="studio">
+      <aside class="control-deck">
+        <div class="deck-title"><span>01</span><div><small>INPUT</small><strong>Choose a signal</strong></div></div>
+        <div class="input-buttons">
+          <button id="demoButton" data-input="demo"><i>◉</i><span><b>Generated signal</b><small>Layered oscillators</small></span></button>
+          <button id="micButton" data-input="microphone"><i>⌁</i><span><b>Microphone</b><small>Live room input</small></span></button>
+          <label class="file-button"><i>＋</i><span><b>Audio file</b><small id="fileName">MP3, WAV, OGG</small></span><input id="audioFile" type="file" accept="audio/*"></label>
+        </div>
+
+        <div class="control-section">
+          <div class="label-row"><label>Geometry</label><output id="modeOutput">FIELD</output></div>
+          <div class="segment" id="modeButtons"><button data-mode="bars">Bars</button><button data-mode="radial">Radial</button><button class="active" data-mode="field">Field</button></div>
+        </div>
+        <div class="control-section">
+          <div class="label-row"><label for="sensitivity">Sensitivity</label><output id="sensitivityOutput">1.20×</output></div>
+          <input id="sensitivity" type="range" min=".25" max="3" value="1.2" step=".05">
+          <div class="label-row"><label for="smoothing">Smoothing</label><output id="smoothingOutput">0.82</output></div>
+          <input id="smoothing" type="range" min="0" max=".99" value=".82" step=".01">
+          <div class="label-row"><label for="trail">Trail decay</label><output id="trailOutput">0.12</output></div>
+          <input id="trail" type="range" min=".02" max="1" value=".12" step=".01">
+        </div>
+        <div class="control-section">
+          <div class="label-row"><label>Palette</label><output id="paletteOutput">AURORA</output></div>
+          <div class="palettes" id="palettes">
+            <button class="active aurora" data-palette="aurora" aria-label="Aurora palette"></button>
+            <button class="ember" data-palette="ember" aria-label="Ember palette"></button>
+            <button class="ice" data-palette="ice" aria-label="Ice palette"></button>
+            <button class="mono" data-palette="mono" aria-label="Monochrome palette"></button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="canvas-shell">
+        <div class="canvas-top"><span>LIVE FIELD / <b id="canvasMode">AURORA FIELD</b></span><div><i></i><span id="fps">60 FPS</span></div></div>
+        <div class="canvas-wrap">
+          <canvas id="fieldCanvas"></canvas>
+          <button id="centerStart" class="center-start"><span>▶</span><b>Start generated signal</b><small>Audio begins after a click</small></button>
+          <div class="canvas-metrics"><span><small>PEAK</small><b id="peak">0.00</b></span><span><small>ENERGY</small><b id="energy">0%</b></span><span><small>DOMINANT</small><b id="dominant">— Hz</b></span></div>
+        </div>
+      </div>
+
+      <aside class="preset-deck">
+        <div class="deck-title"><span>02</span><div><small>SQL PRESETS</small><strong>Saved fields</strong></div></div>
+        <div id="presetList" class="preset-list"></div>
+        <div class="save-box">
+          <label for="presetName">Save current setup</label>
+          <input id="presetName" maxlength="40" placeholder="Preset name">
+          <button id="savePreset">Save to SQLite <span>＋</span></button>
+          <p id="saveMessage" role="status"></p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sessions" id="sessions">
+      <div class="section-heading"><div><p class="eyebrow">Session telemetry</p><h2>Recent signal runs</h2></div><button id="stopButton">Stop & save current session</button></div>
+      <div id="sessionRows" class="session-rows"><p class="muted">No sessions recorded yet.</p></div>
+    </section>
+
+    <section class="chain" id="signal-chain">
+      <p class="eyebrow">Signal chain</p>
+      <div class="chain-row"><span>Audio source</span><i>→</i><span>Analyser node</span><i>→</i><span>32 FFT bins</span><i>→</i><span>Geometry</span><i>→</i><span>Canvas</span></div>
+    </section>
+  </main>
+  <footer><span>Audio Reactive Field</span><span>C# · SQL · Web Audio API</span></footer>
+  <audio id="fileAudio"></audio>
+  <script src="/app.js" defer></script>
+</body>
+</html>
